@@ -10,7 +10,7 @@ on:
 
 jobs:
   build:
-    name: Build iOS App
+    name: Build and Test iOS App
     runs-on: macos-latest
 
     steps:
@@ -28,6 +28,14 @@ jobs:
       - name: Build the app
         run: |
           xcodebuild clean build \
+          -workspace YourApp.xcworkspace \
+          -scheme YourApp \
+          -sdk iphonesimulator \
+          -destination 'platform=iOS Simulator,name=iPhone 14,OS=latest'
+
+      - name: Run Tests
+        run: |
+          xcodebuild test \
           -workspace YourApp.xcworkspace \
           -scheme YourApp \
           -sdk iphonesimulator \
